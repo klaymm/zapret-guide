@@ -8,31 +8,32 @@
 
 ### Как сверить архив и найти отчёт
 
-1. В Проводнике откройте папку, куда скачали ZIP. В адресной строке введите `powershell` и нажмите Enter. Для официального ZIP 1.10.4 выполните команду ниже. Если имя отличается, подставьте своё.
+1. В Проводнике откройте папку, куда скачали ZIP. В адресной строке введите `powershell` и нажмите Enter. Для ZIP `2.0.0-rc2` выполните команду ниже. Для RAR укажите его фактическое имя.
 
    ```powershell
-   Get-FileHash -LiteralPath '.\zapret-discord-youtube-1.10.4.zip' -Algorithm SHA256
+   Get-FileHash -LiteralPath '.\zapret-discord-youtube-2.0.0-rc2.zip' -Algorithm SHA256
    ```
 
-2. Сравните поле `Hash` с SHA-256 ZIP из официального релиза 1.10.4. Регистр букв значения не имеет.
+2. Сравните поле `Hash` со значением SHA-256 для своего файла. Регистр букв не влияет на сравнение.
 
-   ```text
-   291af673bd0238506f9548e0e94ca0abf244000f4c9a06960544fb01c5f97b34
-   ```
+   | Файл из Assets | SHA-256 |
+   | --- | --- |
+   | `zapret-discord-youtube-2.0.0-rc2.zip` | `fcb3588a679413db96793e731cea8762bdd509e9991949dee552732b4228e3cc` |
+   | `zapret-discord-youtube-2.0.0-rc2.rar` | `5df670763ee937aea7171a8a4a6777e34a969143c7944572ab54efca04c51aa9` |
 
-   Совпадение подтверждает, что байты вашего ZIP совпадают с указанным релизным файлом. Если сумма отличается, проверьте версию и формат архива. Для ZIP той же версии скачайте файл заново из Assets. Для RAR откройте данные релиза по ссылке ниже, нажмите `Ctrl + F`, найдите точное имя архива и сравните значение `digest` у этого файла. Для другой версии откройте данные её релиза, заменив номер версии в конце адреса. [Релиз 1.10.4](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/1.10.4) · [Данные GitHub Releases с SHA-256](https://api.github.com/repos/Flowseal/zapret-discord-youtube/releases/tags/1.10.4)
+   Совпадение означает, что проверенный файл совпадает с файлом релиза. При расхождении проверьте тег и формат, затем скачайте архив заново из `Assets`. Для другой версии откройте её список файлов релиза или найдите `digest` рядом с точным именем файла в данных GitHub Releases. [Файлы и SHA-256 из rc2](https://github.com/Flowseal/zapret-discord-youtube/releases/expanded_assets/2.0.0-rc2) · [Данные релиза](https://api.github.com/repos/Flowseal/zapret-discord-youtube/releases/tags/2.0.0-rc2) · [Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash)
 
-3. Если антивирус указал конкретный файл, вычислите SHA-256 этого файла отдельно. Из папки zapret для драйвера команда выглядит так. Для другого файла подставьте его путь.
+3. Если антивирус указал конкретный файл, посчитайте SHA-256 этого файла отдельно. Из папки zapret команда для драйвера выглядит так. Для `winws2.exe` или другого файла укажите соответствующий путь.
 
    ```powershell
    Get-FileHash -LiteralPath '.\bin\WinDivert64.sys' -Algorithm SHA256
    ```
 
-4. Откройте [VirusTotal](https://www.virustotal.com/gui/home/search) --> `Search`, вставьте SHA-256 и нажмите Enter. В отчёте откройте `Detection` для списка движков и их названий, `Details` для сверки SHA-256, `Behavior` для результатов запуска в песочнице, если вкладка доступна. Отчёт для ZIP и отчёт для файла внутри него будут разными. Если отчёта по хэшу нет, начните со сверки официального архива и проверки локальным антивирусом. Публичная загрузка в VirusTotal может раскрыть содержимое файла другим участникам сервиса, поэтому для личных файлов, логов и конфигов используйте поиск по хэшу. [Поиск VirusTotal](https://docs.virustotal.com/docs/searching) · [Как устроены отчёты](https://docs.virustotal.com/docs/results-reports) · [Как сервис обрабатывает загрузки](https://docs.virustotal.com/docs/how-it-works)
+4. Откройте VirusTotal, перейдите в `Search`, вставьте SHA-256 и нажмите Enter. Во вкладке `Detection` посмотрите названия обнаружений, в `Details` сверьте хеш, а в `Behavior` проверьте результаты запуска в песочнице, если вкладка есть. У ZIP и файла из архива разные отчёты. Если отчёта по хешу нет, сверьте архив с официальным и проверьте файл локальным антивирусом. Для личных файлов, логов и конфигураций используйте поиск по хешу, поскольку публичная загрузка может раскрыть содержимое файла. [Поиск VirusTotal](https://www.virustotal.com/gui/home/search) · [Отчёты VirusTotal](https://docs.virustotal.com/docs/results-reports) · [Обработка загрузок](https://docs.virustotal.com/docs/how-it-works)
 
 ### Как читать детекты WinDivert
 
-WinDivert - драйвер перехвата сетевых пакетов. Zapret использует его для работы с трафиком. Такой инструмент может встречаться и в других программах, поэтому отдельный движок может отметить его как `RiskTool`, `PUA` или указать имя `WinDivert`. Даже знакомое название детекта само по себе ничего не говорит о происхождении файла. Сверяйте три вещи - источник, SHA-256 и точный файл из отчёта. [README Flowseal](https://github.com/Flowseal/zapret-discord-youtube/blob/1.10.4/README.md) · [Проект WinDivert](https://github.com/basil00/WinDivert)
+WinDivert - драйвер перехвата сетевых пакетов. Zapret использует его для работы с трафиком. Такой инструмент может встречаться и в других программах, поэтому отдельный движок может отметить его как `RiskTool`, `PUA` или указать имя `WinDivert`. Даже знакомое название детекта само по себе ничего не говорит о происхождении файла. Сверяйте три вещи - источник, SHA-256 и точный файл из отчёта. [README Flowseal](https://github.com/Flowseal/zapret-discord-youtube/blob/2.0.0-rc2/README.md) · [Проект WinDivert](https://github.com/basil00/WinDivert)
 
 | Что видно | Что сделать |
 | --- | --- |
